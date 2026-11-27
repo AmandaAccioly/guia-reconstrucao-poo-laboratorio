@@ -22,14 +22,14 @@
 ---
 
 ### Fase 1 — Organização do Projeto e Estrutura de Pacotes (Java Puro)
-- [ ] **Tarefa 1.1:** Criar a estrutura básica de diretórios sem ferramentas de build:
+- [X] **Tarefa 1.1:** Criar a estrutura básica de diretórios sem ferramentas de build:
   - `src/`: código-fonte em pacotes Java.
   - `dados/`: arquivos de texto CSV para persistência.
   - `bin/`: diretório de destino para classes compiladas pelo `javac`.
-- [ ] **Tarefa 1.2:** Criar os arquivos de dados iniciais com codificação UTF-8 e delimitador ponto e vírgula (`;`):
+- [X] **Tarefa 1.2:** Criar os arquivos de dados iniciais com codificação UTF-8 e delimitador ponto e vírgula (`;`):
   - `dados/acervo.csv`: itens cadastrados com cabeçalho e suporte a comentários `#`.
   - `dados/pessoas.csv`: usuários cadastrados com matrícula, nome e email.
-- [ ] **Tarefa 1.3:** Estruturar a divisão de pacotes respeitando a separação de responsabilidades:
+- [X] **Tarefa 1.3:** Estruturar a divisão de pacotes respeitando a separação de responsabilidades:
   - `modelo.entidade`: classes de negócio puras.
   - `modelo.multa`: interface e estratégias de cálculo de multa.
   - `modelo.excecao`: exceções checadas de domínio.
@@ -41,12 +41,12 @@
 ---
 
 ### Fase 2 — Modelagem das Entidades de Domínio e Encapsulamento
-- [ ] **Tarefa 2.1:** Implementar a entidade `Pessoa`:
+- [X] **Tarefa 2.1:** Implementar a entidade `Pessoa`:
   - Atributos privados: `matricula` (String), `nome` (String), `email` (String).
   - Validação no construtor: rejeitar valores nulos ou vazios com `IllegalArgumentException`.
   - Sobrescrever `equals()` e `hashCode()` baseados unicamente na matrícula.
   - Sobrescrever `toString()` formatado para apresentação.
-- [ ] **Tarefa 2.2:** Criar a superclasse abstrata `Item`:
+- [X] **Tarefa 2.2:** Criar a superclasse abstrata `Item`:
   - Atributos protegidos/privados: `codigo` (String), `descricao` (String), `emprestado` (boolean), `regraMulta` (`RegraMulta`).
   - Métodos abstratos: `public abstract int getPrazoEmprestimoDias();`.
   - Métodos concretos de negócio: `emprestar()`, `devolver()`, `isEmprestado()`.
