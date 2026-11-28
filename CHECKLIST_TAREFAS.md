@@ -22,14 +22,14 @@
 ---
 
 ### Fase 1 — Organização do Projeto e Estrutura de Pacotes (Java Puro)
-- [ ] **Tarefa 1.1:** Criar a estrutura básica de diretórios sem ferramentas de build:
+- [X] **Tarefa 1.1:** Criar a estrutura básica de diretórios sem ferramentas de build:
   - `src/`: código-fonte em pacotes Java.
   - `dados/`: arquivos de texto CSV para persistência.
   - `bin/`: diretório de destino para classes compiladas pelo `javac`.
-- [ ] **Tarefa 1.2:** Criar os arquivos de dados iniciais com codificação UTF-8 e delimitador ponto e vírgula (`;`):
+- [X] **Tarefa 1.2:** Criar os arquivos de dados iniciais com codificação UTF-8 e delimitador ponto e vírgula (`;`):
   - `dados/acervo.csv`: itens cadastrados com cabeçalho e suporte a comentários `#`.
   - `dados/pessoas.csv`: usuários cadastrados com matrícula, nome e email.
-- [ ] **Tarefa 1.3:** Estruturar a divisão de pacotes respeitando a separação de responsabilidades:
+- [X] **Tarefa 1.3:** Estruturar a divisão de pacotes respeitando a separação de responsabilidades:
   - `modelo.entidade`: classes de negócio puras.
   - `modelo.multa`: interface e estratégias de cálculo de multa.
   - `modelo.excecao`: exceções checadas de domínio.
@@ -41,21 +41,21 @@
 ---
 
 ### Fase 2 — Modelagem das Entidades de Domínio e Encapsulamento
-- [ ] **Tarefa 2.1:** Implementar a entidade `Pessoa`:
+- [X] **Tarefa 2.1:** Implementar a entidade `Pessoa`:
   - Atributos privados: `matricula` (String), `nome` (String), `email` (String).
   - Validação no construtor: rejeitar valores nulos ou vazios com `IllegalArgumentException`.
   - Sobrescrever `equals()` e `hashCode()` baseados unicamente na matrícula.
   - Sobrescrever `toString()` formatado para apresentação.
-- [ ] **Tarefa 2.2:** Criar a superclasse abstrata `Item`:
+- [X] **Tarefa 2.2:** Criar a superclasse abstrata `Item`:
   - Atributos protegidos/privados: `codigo` (String), `descricao` (String), `emprestado` (boolean), `regraMulta` (`RegraMulta`).
   - Métodos abstratos: `public abstract int getPrazoEmprestimoDias();`.
   - Métodos concretos de negócio: `emprestar()`, `devolver()`, `isEmprestado()`.
   - Método de cálculo de multa delegando ao Strategy: `calcularMulta(long diasAtraso)`.
-- [ ] **Tarefa 2.3:** Implementar as subclasses concretas especializadas:
+- [X] **Tarefa 2.3:** Implementar as subclasses concretas especializadas:
   - `Notebook`: prazo de 7 dias, associado à estratégia `MultaFixa`.
   - `Projetor`: prazo de 2 dias, associado à estratégia `MultaProgressiva`.
   - `KitComponentes`: prazo de 15 dias, associado à estratégia `IsencaoMulta`.
-- [ ] **Tarefa 2.4:** Implementar a entidade `Emprestimo` utilizando composição:
+- [X] **Tarefa 2.4:** Implementar a entidade `Emprestimo` utilizando composição:
   - Atributos: `item` (`Item`), `pessoa` (`Pessoa`), `dataEmprestimo` (`LocalDate`), `dataPrevistaDevolucao` (`LocalDate`), `dataRealDevolucao` (`LocalDate`).
   - Construtor calculando a `dataPrevistaDevolucao` somando os dias do `item.getPrazoEmprestimoDias()`.
   - Método `isAtrasado()` comparando a data atual ou data real com a prevista.
@@ -66,13 +66,13 @@
 ---
 
 ### Fase 3 — Regras de Multa com Padrão GoF Strategy
-- [ ] **Tarefa 3.1:** Criar a interface funcional `RegraMulta`:
+- [X] **Tarefa 3.1:** Criar a interface funcional `RegraMulta`:
   - Contrato: `BigDecimal calcular(long diasAtraso);`.
-- [ ] **Tarefa 3.2:** Implementar as classes concretas de estratégia conforme o documento de requisitos:
+- [X] **Tarefa 3.2:** Implementar as classes concretas de estratégia conforme o documento de requisitos:
   - `MultaFixa`: valor de R$ 5,00 por dia de atraso (`BigDecimal.valueOf(5.00).multiply(...)`).
   - `MultaProgressiva`: R$ 10,00 no 1º dia de atraso + R$ 5,00 por cada dia adicional subsequente.
   - `IsencaoMulta`: retorno fixo de `BigDecimal.ZERO` (isenção para kits).
-- [ ] **Tarefa 3.3:** Garantir que o cálculo trate dias negativos ou zero retornando `BigDecimal.ZERO`.
+- [X] **Tarefa 3.3:** Garantir que o cálculo trate dias negativos ou zero retornando `BigDecimal.ZERO`.
 - ⚠️ *Aviso Didático:* Apenas este padrão GoF é permitido no projeto, atendendo cirurgicamente ao edital.
 - 📖 *Caderno Didático:* `guias/02-heranca-polimorfismo-e-strategy.md`
 - 💻 *Exemplo de Apoio:* `src/main/java/br/edu/ifpb/didatico/exemplos/strategy/ExemploStrategyPolimorfico.java`
