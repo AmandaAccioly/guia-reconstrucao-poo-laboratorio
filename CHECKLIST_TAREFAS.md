@@ -93,29 +93,29 @@
 ---
 
 ### Fase 5 — Persistência Manual em Arquivo Texto (CSV)
-- [ ] **Tarefa 5.1:** Definir os contratos das interfaces de repositório:
+- [X] **Tarefa 5.1:** Definir os contratos das interfaces de repositório:
   - `IRepositorioAcervo`: listar todos, buscar por código, salvar/atualizar item.
   - `IRepositorioPessoas`: listar todas, buscar por matrícula.
-- [ ] **Tarefa 5.2:** Implementar `RepositorioAcervoArquivo` com leitura/escrita manual:
+- [X] **Tarefa 5.2:** Implementar `RepositorioAcervoArquivo` com leitura/escrita manual:
   - Utilizar `BufferedReader` com `try-with-resources` e `StandardCharsets.UTF_8`.
   - Processar cada linha com `split(";")`.
   - Ignorar linhas vazias e comentários iniciados com `#`.
   - Instanciar a subclasse correta (`Notebook`, `Projetor`, `KitComponentes`) de acordo com a coluna do tipo.
   - Gravar novos itens no disco utilizando `BufferedWriter`.
-- [ ] **Tarefa 5.3:** Implementar `RepositorioPessoasArquivo` para leitura de usuários no CSV.
+- [X] **Tarefa 5.3:** Implementar `RepositorioPessoasArquivo` para leitura de usuários no CSV.
 - ⚠️ *Aviso Didático:* Proibido o uso de banco de dados (SQLite, H2, PostgreSQL) e de bibliotecas externas (Gson, Jackson, Hibernate). Persistência pura via `java.io`.
 - 📖 *Caderno Didático:* `guias/04-persistencia-csv-sem-frameworks.md`
-- 💻 *Exemplo de Apoio:* `src/main/java/br/edu/ifpb/didatico/exemplos/csv/ExemploLeituraGravacaoCSV.java`
+- 💻 *Exemplo de Apoio:* ``
 
 ---
 
 ### Fase 6 — Camada de Serviço e Proteção de Coleções
-- [ ] **Tarefa 6.1:** Criar a interface `IServicoEmprestimo` e a classe `ServicoEmprestimo`:
+- [-] **Tarefa 6.1:** Criar a interface `IServicoEmprestimo` e a classe `ServicoEmprestimo`:
   - Aplicar Injeção de Dependências pelo construtor (recebendo `IRepositorioAcervo` e `IRepositorioPessoas`).
-- [ ] **Tarefa 6.2:** Implementar as operações de negócio no serviço:
-  - `registrarEmprestimo(codigoItem, matricula)`: busca o item e a pessoa; verifica se o item já está emprestado; se estiver, lança `ItemJaEmprestadoException`; caso contrário, marca como emprestado e cria o `Emprestimo`.
-  - `registrarDevolucao(codigoItem)`: localiza o empréstimo ativo; calcula a multa caso haja atraso utilizando a estratégia do item; marca o item como disponível e atualiza o acervo.
-- [ ] **Tarefa 6.3:** Garantir proteção de coleções com Cópia Defensiva:
+- [X] **Tarefa 6.2:** Implementar as operações de negócio no serviço:
+  - `registrarEmprestimo(codigo, matricula)`: busca o item e a pessoa; verifica se o item já está emprestado; se estiver, lança `ItemJaEmprestadoException`; caso contrário, marca como emprestado e cria o `Emprestimo`.
+  - `registrarDevolucao(codigo)`: localiza o empréstimo ativo; calcula a multa caso haja atraso utilizando a estratégia do item; marca o item como disponível.
+- [-] **Tarefa 6.3:** Garantir proteção de coleções com Cópia Defensiva:
   - Métodos `listarItens()` e `listarEmprestimos()` devem retornar coleções envelopadas com `Collections.unmodifiableList(...)`.
 - 📖 *Cadernos Didáticos:* `guias/03-colecoes-e-defensive-copying.md` e `guias/06-camada-de-servico-e-injecao-dependencias.md`
 - 💻 *Exemplos de Apoio:* `src/main/java/br/edu/ifpb/didatico/exemplos/colecoes/ExemploColecoesProtegidas.java` e `src/main/java/br/edu/ifpb/didatico/exemplos/arquitetura/ExemploInjecaoDependenciasCamadas.java`
@@ -131,10 +131,10 @@
     4. Tentar registrar novo empréstimo para o mesmo Notebook, capturando a `ItemJaEmprestadoException` no bloco `catch` e exibindo mensagem amigável no console sem travar o programa.
     5. Realizar a devolução com simulação de atraso, exibindo o cálculo correto da multa polimórfica.
     6. Exibir o estado final do acervo e histórico de empréstimos.
-- [ ] **Tarefa 7.2:** Criar o script shell `executar-etapa1.sh`:
+- [-] **Tarefa 7.2:** Criar o script shell `executar-etapa1.sh`:
   - Compilar com `javac -d bin -encoding UTF-8 -cp src $(find src -name "*.java")`.
   - Executar com `java -cp bin terminal.PrincipalTerminal`.
-- [ ] **Tarefa 7.3:** Formalizar o versionamento Git da Etapa 1:
+- [-] **Tarefa 7.3:** Formalizar o versionamento Git da Etapa 1:
   - Comitar alterações: `git commit -m "feat(etapa-1): modelo OO, persistencia CSV e roteiro terminal"`.
   - Criar branch: `git branch etapa-1-terminal`.
   - Criar tag oficial: `git tag v1.0-etapa1-modelo`.
