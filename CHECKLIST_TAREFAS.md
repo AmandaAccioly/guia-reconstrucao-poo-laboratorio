@@ -123,7 +123,7 @@
 ---
 
 ### Fase 7 — Demonstração do Roteiro no Terminal e Entrega da Etapa 1
-- [ ] **Tarefa 7.1:** Criar a classe executável `terminal.PrincipalTerminal` com método `main`:
+- [X] **Tarefa 7.1:** Criar a classe executável `terminal.PrincipalTerminal` com método `main`:
   - Executar os 6 passos determinísticos da Seção 7 do documento de instruções:
     1. Exibir todos os itens lidos de `dados/acervo.csv` (todos inicialmente disponíveis).
     2. Exibir todas as pessoas lidas de `dados/pessoas.csv`.
